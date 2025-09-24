@@ -1,0 +1,67 @@
+/* Contenedor de portada */
+.home-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* ocupa toda la pantalla */
+  overflow: hidden;
+}
+
+/* Imagen de fondo centrada y sin márgenes */
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Texto encima de la imagen */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50px; /* margen desde la izquierda */
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  color: white;
+}
+
+/* Frases con efecto typing */
+.hero-text h2 {
+  margin: 0;
+  font-size: 48px;
+  white-space: nowrap;
+  overflow: hidden;
+  
+  width: 0;
+  animation: typing 2s steps(30, end) forwards, blink 0.7s step-end infinite;
+}
+
+.hero-text h2.delay1 {
+  animation-delay: 2.5s;
+}
+
+.hero-text h2.delay2 {
+  animation-delay: 5s;
+}
+
+/* Animación typing */
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Parpadeo cursor */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-text {
+    left: 20px;
+  }
+
+  .hero-text h2 {
+    font-size: 20px;
+  }
+}

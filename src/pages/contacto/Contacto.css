@@ -1,0 +1,136 @@
+/* Fondo de la página */
+.contact-form-background {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background-color: #1f1f1f; /* Gris oscuro */
+}
+
+/* Contenedor del formulario */
+.contact-form-container {
+  background-color: #2c2c2c;
+  padding: 35px;
+  border-radius: 15px;
+  border: 2px solid #444;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  width: 100%;
+  max-width: 500px;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  margin-top: 40px;
+
+  /* Animación inicial */
+  opacity: 0;
+  transform: translateY(-30px);
+  animation: fadeInUp 0.8s forwards;
+}
+
+/* Animación */
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Título del formulario */
+.contact-form-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* Inputs y textarea */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #555;
+  font-size: 14px;
+  box-sizing: border-box;
+  background-color: #3a3a3a;
+  color: #fff;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #bbb;
+}
+
+/* Botón enviar */
+.contact-form button {
+  width: 100%;
+  padding: 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* Links de redes sociales */
+.social-links {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.social-links a {
+  margin: 0 12px;
+  color: #007bff;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.social-links a:hover {
+  color: #00d4ff;
+  transform: scale(1.2);
+}
+
+/* Media queries para adaptabilidad */
+@media (max-width: 768px) {
+  .contact-form-container {
+    padding: 25px;
+    max-width: 400px;
+  }
+
+  .contact-form button {
+    font-size: 15px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form-container {
+    padding: 20px;
+    max-width: 100%;
+    margin: 10px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .contact-form button {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .social-links a {
+    margin: 0 8px;
+  }
+}

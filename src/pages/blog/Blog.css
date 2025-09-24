@@ -1,0 +1,134 @@
+/* --- RESET BÁSICO --- */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.main-container {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* --- BLOQUES TEXTO + IMAGEN --- */
+.content-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+/* invertir orden solo en escritorio */
+.content-container.reverse {
+  flex-direction: row-reverse;
+}
+
+/* --- CAJAS INTERIORES --- */
+.text-container,
+.image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- ESTILO DEL TEXTO --- */
+.text-container {
+  padding: 25px 30px;
+  background: #fff;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  text-align: justify;
+  line-height: 1.8;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.text-container::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+  z-index: -1;
+}
+
+.text-container:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* --- PÁRRAFOS --- */
+.text-container p {
+  margin-bottom: 18px;
+  font-size: 1.05rem;
+  color: #333;
+}
+
+/* --- IMÁGENES --- */
+.image-container img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .content-container {
+    flex-direction: column; /* apilar siempre */
+    text-align: center;
+  }
+
+  /* siempre texto arriba y foto abajo */
+  .text-container {
+    order: 1;
+    width: 100%;
+    padding: 20px;
+  }
+
+  .image-container {
+    order: 2;
+  }
+
+  /* ignoramos el reverse en pantallas pequeñas */
+  .content-container.reverse {
+    flex-direction: column;
+  }
+
+  .image-container img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+  }
+
+  .main-container {
+    padding: 20px;
+    gap: 30px;
+  }
+}
+
+/* móviles pequeños */
+@media (max-width: 600px) {
+  .text-container {
+    padding: 15px;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .main-container {
+    padding: 15px;
+    gap: 20px;
+  }
+}
